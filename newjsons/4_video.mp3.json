@@ -1,0 +1,851 @@
+{
+    "chunks": [
+        {
+            "number": 4,
+            "start": 0.0,
+            "end": 17.900000000000002,
+            "text": " The following content is provided under a Creative  Commons license.  Your support will help MIT OpenCourseWare  continue to offer high quality educational resources for free.  To make a donation or view additional materials  from hundreds of MIT courses, visit MIT OpenCourseWare"
+        },
+        {
+            "number": 4,
+            "start": 17.900000000000002,
+            "end": 39.6,
+            "text": " at ocw.mit.edu.  All right, everyone.  Let's get started.  All right, good afternoon on this rainy, rainy, sad  afternoon.  So I'm glad we're inside, though."
+        },
+        {
+            "number": 4,
+            "start": 39.6,
+            "end": 57.84,
+            "text": " OK, so lecture four of 6.0001 and 600.  Quick, quick recap of what we did last time.  So last time we did a little bit more string manipulations.  And then we saw how you can use for loops over strings  directly, right?  So instead of having for loops that iterate over range,"
+        },
+        {
+            "number": 4,
+            "start": 57.84,
+            "end": 78.88,
+            "text": " so 0, 1, 2, 3, 4, and so on, you saw  that it was more powerful to sometimes use  for loops that iterate over string objects directly.  So that was the first half of the lecture.  In the second half, we started looking at different ways  that you can implement the different implementations"
+        },
+        {
+            "number": 4,
+            "start": 78.88,
+            "end": 92.28,
+            "text": " to the same problem.  So we saw the problem of finding the cube root.  And we saw some implementations.  We saw the guess and check method  and the approximation method.  And then we looked at what I thought"
+        },
+        {
+            "number": 4,
+            "start": 92.28,
+            "end": 108.84,
+            "text": " was the most powerful method, which was the bisection method.  And this one, if you remember, I played a game with someone  in the audience where I guessed a number between 0 and 100.  And we saw that I was able to guess that number really,  really quickly using the bisection method.  And that's the method that you're"
+        },
+        {
+            "number": 4,
+            "start": 108.84,
+            "end": 131.64,
+            "text": " going to implement that you are currently  implementing in your problem set.  OK, so that sort of finishes introduction  to some of the more basic mechanisms in Python.  And today, we're going to talk about how  to structure your programs such that you write"
+        },
+        {
+            "number": 4,
+            "start": 131.64,
+            "end": 148.88,
+            "text": " nice, coherent code, reusable code,  by hiding away some of the details in your code.  And to do that, we're going to look at these things  called functions.  All right, so just stepping back and sort  of getting a high-level view of how we write the code so far."
+        },
+        {
+            "number": 4,
+            "start": 148.88,
+            "end": 165.68,
+            "text": " So so far, the way that you've been writing code  for your programs is you open a file.  You type some code to solve a particular problem given,  like in your problem sets.  Each file contains some piece of code.  You have sequences of instructions"
+        },
+        {
+            "number": 4,
+            "start": 165.68,
+            "end": 182.35999999999999,
+            "text": " that contain maybe assignments, loops, conditionals,  and so on and so on.  But really, you have one file that contains each code,  and you write everything in that particular file.  But this is OK for smaller problems  that we've been seeing so far."
+        },
+        {
+            "number": 4,
+            "start": 182.35999999999999,
+            "end": 199.48,
+            "text": " But when you're starting to write large pieces of code,  it's going to get really messy really quickly.  So think about if you want to use a for loop in one  part of your code, and you find it  useful to use that same for loop in another part of your code.  Some point in the future, as you're debugging your code,"
+        },
+        {
+            "number": 4,
+            "start": 199.48,
+            "end": 215.0,
+            "text": " you might want to change your original for loop.  You have to figure out all the other places  where you've used that type of for loop, for example.  So as you're scaling your code, you'll  find it harder to keep track of these details.  So this is where functions will come into play"
+        },
+        {
+            "number": 4,
+            "start": 215.0,
+            "end": 234.6,
+            "text": " in today's lecture.  We'll help you with it.  So if you want to be considered a good programmer  and good programming style, it would be to not necessarily  add lots and lots of lines of code,  but really to add more functionality to your programs."
+        },
+        {
+            "number": 4,
+            "start": 234.6,
+            "end": 250.92,
+            "text": " So how many different features can your program do,  rather than how long can your code be?  And that'll help you later on look at your code  if you need it for a future class.  And it'll help others if they want  to look at your code later on if they find it useful."
+        },
+        {
+            "number": 4,
+            "start": 250.92,
+            "end": 264.64,
+            "text": " So today we're introducing this idea of functions.  And functions are mechanisms to achieve decomposition  and abstraction.  So these are two key words here that  are going to pop up in today's lecture  and also in future lectures."
+        },
+        {
+            "number": 4,
+            "start": 264.64,
+            "end": 280.32,
+            "text": " So before I introduce decomposition and abstraction  in the context of functions, let's first  take a look at just sort of a real life example.  Let's take a projector.  I'm using one right now.  Quick show of hands."
+        },
+        {
+            "number": 4,
+            "start": 280.32,
+            "end": 299.03999999999996,
+            "text": " If I give you all of the electronic components that  are part of a projector, resistors, a fan, a light bulb,  a lens, the casing, all of the different parts in it,  who here would be able to build a projector?  Do I see a hand?  No?"
+        },
+        {
+            "number": 4,
+            "start": 299.03999999999996,
+            "end": 310.28,
+            "text": " Oh, yeah, nice.  You can also lie.  I won't know the difference.  But if you can do that, I'd be very impressed.  All right, so you can't really put together a projector,  right?"
+        },
+        {
+            "number": 4,
+            "start": 310.28,
+            "end": 323.88,
+            "text": " Another show of hands.  If I gave you a projector that's fully assembled,  and I gave you a computer, for example, who  would be able to maybe figure out within, let's say,  an hour how to make them work together?  Good."
+        },
+        {
+            "number": 4,
+            "start": 323.88,
+            "end": 339.04,
+            "text": " Fair bit of the class.  That's perfect.  That's exactly the answers I was trying to get at here.  So none of us really know how a projector works, right?  The internals.  But a lot more of us know how to work a projector, right?"
+        },
+        {
+            "number": 4,
+            "start": 339.04,
+            "end": 357.03999999999996,
+            "text": " Just given maybe a set of basic instructions  or just intuitively speaking.  So you see the projector as sort of a black box, right?  You don't need to know how it works in order to use it.  You know maybe what inputs it might take.  What's it supposed to do at a high level, right?"
+        },
+        {
+            "number": 4,
+            "start": 357.03999999999996,
+            "end": 369.12,
+            "text": " Take whatever's on my screen and put it up  on the large screen there.  Just magnify it.  But you don't know how it does it,  how the components work together.  So that's the idea of abstraction."
+        },
+        {
+            "number": 4,
+            "start": 369.12,
+            "end": 382.74,
+            "text": " You don't need to know how the projector works in order  to use it.  OK.  That's abstraction.  The other half of that was decomposition.  So let's say that now, given a projector,"
+        },
+        {
+            "number": 4,
+            "start": 382.74,
+            "end": 396.38,
+            "text": " I want to project a very, very large image down  on a very large stage.  For example, this is from one of the Olympics, right?  It's a stage of, what, like 10 football fields,  something like that?  Something massive, right?"
+        },
+        {
+            "number": 4,
+            "start": 396.38,
+            "end": 408.90000000000003,
+            "text": " You could build one projector that's  able to project a very large image,  but that would be really expensive.  And you'd have to build this one projector that's  used for this one time, right?  So instead, what you could do is you"
+        },
+        {
+            "number": 4,
+            "start": 408.90000000000003,
+            "end": 423.94,
+            "text": " could take a bunch of smaller projectors,  and feed different inputs to each one of them.  And as you're feeding different inputs,  each one's going to show a different output.  And then you're going to be able to have  all of these different projectors working together"
+        },
+        {
+            "number": 4,
+            "start": 423.94,
+            "end": 446.06,
+            "text": " to solve this larger problem of projecting  this really cool image on a very large stage.  So that's the idea of decomposition.  You take the same projector, feed it different inputs.  It does the exact same thing behind the scenes,  but it'll produce a different output for each one"
+        },
+        {
+            "number": 4,
+            "start": 446.06,
+            "end": 463.3,
+            "text": " of these different inputs.  So these different devices are going to work together  to achieve the same common goal.  That's the idea of decomposition.  So these were applied to the problem  of projecting large image or a projector in general,"
+        },
+        {
+            "number": 4,
+            "start": 463.3,
+            "end": 481.42,
+            "text": " but we can apply these exact same concepts to programming.  So decomposition is really just the problem  of creating structure in your code.  In the projector example, we have separate devices  working together.  In programming, to achieve decomposition,"
+        },
+        {
+            "number": 4,
+            "start": 481.42,
+            "end": 495.90000000000003,
+            "text": " you're dividing your code into smaller modules.  These are going to be self-contained.  And you can think of them as sort of little mini programs.  You feed in some input to them.  They do a little task, and then they give you something back.  They go off and do their thing, and then they"
+        },
+        {
+            "number": 4,
+            "start": 495.90000000000003,
+            "end": 513.1,
+            "text": " give back a result.  These modules can be used to break up your code.  And the important thing is that they're reusable.  So you write a module once, a little piece of code  that does something once.  You debug it once."
+        },
+        {
+            "number": 4,
+            "start": 513.1,
+            "end": 529.8199999999999,
+            "text": " And then you can reuse it many, many times in your code  with different inputs.  Benefit of this is it keeps your code organized,  and it keeps your code coherent.  So functions are going to be used to achieve decomposition  and to create structure in our code."
+        },
+        {
+            "number": 4,
+            "start": 529.8199999999999,
+            "end": 543.8199999999999,
+            "text": " We're going to see functions today in this lecture.  And in a few weeks, you're going to actually see,  when we talk about object-oriented programming,  how you can achieve decomposition with classes.  And with classes, you can create your own object types,  like ints and floats."
+        },
+        {
+            "number": 4,
+            "start": 543.82,
+            "end": 557.7800000000001,
+            "text": " You can create your own object types for whatever you want.  But that's later.  OK.  So decomposition is creating structure in your code.  And abstraction is the idea of suppressing details.  So in the projector example, remember, abstraction"
+        },
+        {
+            "number": 4,
+            "start": 557.7800000000001,
+            "end": 573.1,
+            "text": " was you didn't need to know exactly how the projector  worked in order to use it.  And it's going to be the same idea in programming.  So once you write a piece of code that does a little task,  you don't need to rewrite that piece of code many times.  You've written it once."
+        },
+        {
+            "number": 4,
+            "start": 573.1,
+            "end": 588.3000000000001,
+            "text": " And you write this thing called a function specification for it,  or a docstring.  And this is a piece of text that tells anyone else who'd  want to use it in the future, other people, maybe yourself,  it tells them, how do you use this function?  What inputs does it take?"
+        },
+        {
+            "number": 4,
+            "start": 588.3000000000001,
+            "end": 599.6600000000001,
+            "text": " What's the type of the inputs?  What is the function supposed to do?  And what is the output that you're going to get out of it?  So they don't need to know exactly how you  implemented the function.  They just need to know inputs, what it does,"
+        },
+        {
+            "number": 4,
+            "start": 599.6600000000001,
+            "end": 617.02,
+            "text": " what's the output, those three things.  OK.  So these functions are then reusable chunks of code.  And we'll see in a few examples in today's lecture  how to write some and how to call functions.  And as we're going through today's code,"
+        },
+        {
+            "number": 4,
+            "start": 617.02,
+            "end": 632.82,
+            "text": " I want you to think about functions  with two different hats on.  The first hat is from someone who's writing the function.  So in the projector example, someone  had to build the first projector.  Someone had to know how to put all these components together."
+        },
+        {
+            "number": 4,
+            "start": 633.0600000000001,
+            "end": 650.4200000000001,
+            "text": " So that's going to be you writing a function.  So you need to know how to make the function work.  And then the other hat is you as a programmer who's  just using the function.  You're assuming it's already been implemented correctly.  And now you're just using it to do something."
+        },
+        {
+            "number": 4,
+            "start": 654.58,
+            "end": 666.02,
+            "text": " So these are some of the function characteristics.  And we'll see an example on the next slide.  So a function is going to have a name.  You have to call it something.  It's going to have some parameters.  These are the inputs to the function."
+        },
+        {
+            "number": 4,
+            "start": 666.02,
+            "end": 679.7800000000001,
+            "text": " You can have zero inputs or as many as you'd like.  Function should have a doc string.  This is how you achieve abstraction.  So it's optional but highly recommended.  And this is how you tell other people  how to use your function."
+        },
+        {
+            "number": 4,
+            "start": 679.7800000000001,
+            "end": 700.3000000000001,
+            "text": " Function has a body, which is the meat and potatoes  of the function, what it does.  And a function is going to return something.  It computes its thing.  And then it gives back, it spits back some answer.  Here's an example of a function definition and a function call."
+        },
+        {
+            "number": 4,
+            "start": 700.3000000000001,
+            "end": 718.82,
+            "text": " Function definition is up here.  I'll just draw it here.  This is the function definition up here.  And this is the function call down here.  So remember, someone has to write the function that  does something to begin with."
+        },
+        {
+            "number": 4,
+            "start": 718.82,
+            "end": 741.38,
+            "text": " So this is how you write the function.  The first is going to be this def keyword.  And def tells Python, I'm going to define a function.  Next is the name of the function.  In this case, I'm calling the function is underscore even.  And the function name should really"
+        },
+        {
+            "number": 4,
+            "start": 741.38,
+            "end": 758.9,
+            "text": " be something descriptive, whereas someone  who's just using this function or looking at it  can pretty much tell what it's supposed  to do without going a lot farther than that,  than just looking at the name.  And then in parentheses, you give it any parameters,"
+        },
+        {
+            "number": 4,
+            "start": 758.9,
+            "end": 776.1,
+            "text": " also known as arguments.  And these parameters are the inputs to the function.  And then you do colon.  So this is the first line of the function definition.  And after this, everything that's  going to be part of the function is"
+        },
+        {
+            "number": 4,
+            "start": 776.14,
+            "end": 791.78,
+            "text": " going to be indented.  The next part is going to be the doc string  or the specification.  And this is how we achieve abstraction using functions.  Specification or the doc string starts with triple quotes  and ends with triple quotes."
+        },
+        {
+            "number": 4,
+            "start": 791.78,
+            "end": 807.7800000000001,
+            "text": " And you can sort of think about this as a multi-line comment.  It's just going to be text that's  going to be visible to whoever uses the function.  And it should tell them the following things.  What are the inputs to the function?  What is the function supposed to do, generally?"
+        },
+        {
+            "number": 4,
+            "start": 807.7800000000001,
+            "end": 827.94,
+            "text": " And what is the function going to give back  to whoever called it?  The next part is going to be the body of the function.  We'll talk about what's inside it in the next slide.  And that's it.  That's all for the function definition."
+        },
+        {
+            "number": 4,
+            "start": 827.94,
+            "end": 846.42,
+            "text": " Def, blah, blah, blah, indented everything inside the function.  So this is you writing the function definition.  Once the function definition is written,  you can call the function.  And that's this part down here.  And here, when you call a function,"
+        },
+        {
+            "number": 4,
+            "start": 846.42,
+            "end": 867.34,
+            "text": " you just say its name.  And then you give it parameters.  And you give it as many parameters  as the function is expecting, in this case, only one parameter.  So what's inside the function body?  You can put anything inside the function body."
+        },
+        {
+            "number": 4,
+            "start": 867.34,
+            "end": 882.34,
+            "text": " Remember, think of a function as sort of a small procedure,  a little mini program that does something.  So you can do anything inside the function  that you can do in a regular program, print things,  do mathematical operations, and so on.  The last line is the most important part"
+        },
+        {
+            "number": 4,
+            "start": 882.34,
+            "end": 896.3399999999999,
+            "text": " of the function, though.  And it's this return statement.  That's what we call it.  So it's a line of code that starts  with a return, which is a keyword.  And then it's going to be some value."
+        },
+        {
+            "number": 4,
+            "start": 896.3399999999999,
+            "end": 915.8199999999999,
+            "text": " Notice this is an expression here.  I% 2 is equal equals 0 is an expression that's  going to evaluate to some value.  And as long as this part is something  that evaluates some value, it could be anything you want.  And this line here, return something,"
+        },
+        {
+            "number": 4,
+            "start": 915.8199999999999,
+            "end": 930.6999999999999,
+            "text": " tells Python, OK, after you finished executing everything  inside the function, what value should I return?  And whoever called the function is  going to get back that value.  And the function call itself will  be replaced by that value."
+        },
+        {
+            "number": 4,
+            "start": 933.4599999999999,
+            "end": 960.18,
+            "text": " So let's look at an example.  I'm going to introduce the idea of scope now.  And scope just means is another word for environment.  So if I told you that you can think of functions  as little mini programs, the scope of a function  is going to be a completely separate environment"
+        },
+        {
+            "number": 4,
+            "start": 960.18,
+            "end": 976.8599999999999,
+            "text": " than the environment of the main program.  So as soon as you make a function call,  behind the scenes what Python says is, OK,  I'm in the main program, but I see a function call.  I'm going to step out of this main program.  I'm going to go off into this new environment."
+        },
+        {
+            "number": 4,
+            "start": 976.8599999999999,
+            "end": 994.5,
+            "text": " I'm going to create an entirely new set of variables that just  exist within this environment.  I'm going to do some computations.  When I see the return, I'm going to take this one return value.  I'm going to exit that environment.  And then I'm going to come back to the main program."
+        },
+        {
+            "number": 4,
+            "start": 994.5,
+            "end": 1012.36,
+            "text": " So as you're entering from one scope to another,  you're sort of passing these values back and forth.  So when you're entering a scope, you're  passing a variable back into the function.  And when the function's finished,  you're passing a value back to whoever called it."
+        },
+        {
+            "number": 4,
+            "start": 1012.36,
+            "end": 1028.08,
+            "text": " So once again, this top part is the function definition.  And any arguments for the function definition  are called formal parameters.  And they're called formal parameters  because notice they don't actually have a value yet.  In the function definition, you're"
+        },
+        {
+            "number": 4,
+            "start": 1028.08,
+            "end": 1045.92,
+            "text": " sort of writing the function, assuming that, in this case,  x is going to have some value.  But you don't know what it is yet.  You only know what value x takes when you make a function call  down here.  So this is your function definition."
+        },
+        {
+            "number": 4,
+            "start": 1045.92,
+            "end": 1064.32,
+            "text": " And then later on in your main program,  you might define some variable x is equal to 3.  And then you make a function call.  f of x here is your function call.  And it says, OK, I'm calling f with the value 3  because x takes the value 3."
+        },
+        {
+            "number": 4,
+            "start": 1064.32,
+            "end": 1079.0,
+            "text": " And then I'm going to map 3 into the function.  The values that are passed into the function call  are called actual parameters because they are going to  actually have a value.  OK.  So let's step through this program,"
+        },
+        {
+            "number": 4,
+            "start": 1079.0,
+            "end": 1091.16,
+            "text": " this little small program, and see what exactly happens  behind the scenes in the scope.  And if you're just starting the program,  I think it would be highly valuable  if you take a piece of paper as you're  doing some of these exercises."
+        },
+        {
+            "number": 4,
+            "start": 1091.16,
+            "end": 1105.92,
+            "text": " And you write down something similar to what  I'm going to go through here.  I think it'll help a lot.  And you'll be able to see exactly, step by step,  what variables take what values and which scope you're in.  So here we go."
+        },
+        {
+            "number": 4,
+            "start": 1105.92,
+            "end": 1124.74,
+            "text": " When the program first starts, we're  creating this global scope.  It's the main program scope.  In the main program scope, the first thing  that Python's going to see is this part here.  DEF, f of x, and then some stuff inside."
+        },
+        {
+            "number": 4,
+            "start": 1124.74,
+            "end": 1144.1399999999999,
+            "text": " This tells Python, I have a function named x,  but I don't care what's inside the code yet.  I don't care what's inside the function definition yet  because I haven't called the function yet.  So to Python, it's just some code just  sitting in the global scope."
+        },
+        {
+            "number": 4,
+            "start": 1147.46,
+            "end": 1162.74,
+            "text": " So whenever you see DEF, you're just  putting some code in there.  Then you go on to the next line, x is equal to 3.  So in the global scope, you now have also variable x is 3.  And then the next line, z is equal to f of x,  is a function call."
+        },
+        {
+            "number": 4,
+            "start": 1162.74,
+            "end": 1181.1399999999999,
+            "text": " As soon as you hit a function call,  you create a new scope, a new environment.  So we're temporarily leaving the global scope  and portaling into a new scope where  we're going to try to figure out what this function is going to do  and what it's going to return."
+        },
+        {
+            "number": 4,
+            "start": 1181.1399999999999,
+            "end": 1195.98,
+            "text": " So the first thing you do is you map the parameters.  So x here, I'm calling f of x with 3.  So the first thing I'm doing is I'm  mapping every one of the parameters in the definition  to their values.  So the first thing I'm doing is x gets the value 3."
+        },
+        {
+            "number": 4,
+            "start": 1196.98,
+            "end": 1213.18,
+            "text": " OK.  Next line here is x is equal to x plus 1.  So we're still inside the function call f.  So x gets the value 4.  We're printing this, and then we're returning x.  So in the scope of f, x is equal to 4."
+        },
+        {
+            "number": 4,
+            "start": 1213.18,
+            "end": 1228.58,
+            "text": " So we're returning that value back  to whoever called it, which was this function  call within the global scope.  So this part right here, f of x, which was the function call,  gets the value 4.  f of x, which was the function call, gets replaced with 4."
+        },
+        {
+            "number": 4,
+            "start": 1228.58,
+            "end": 1248.78,
+            "text": " So inside the main program, z is equal to 4.  And that's how we pass parameters into the function,  and we got a parameter back from the function.  As soon as the function returns something,  the scope that you were in for the function gets erased.  You forget about every variable that was created in there."
+        },
+        {
+            "number": 4,
+            "start": 1248.78,
+            "end": 1265.18,
+            "text": " Delete that scope, and you're back to wherever  you started calling it.  One warning, though.  So what happens if there's no return statement?  I said that every function has to return something.  If you don't explicitly put a return statement,"
+        },
+        {
+            "number": 4,
+            "start": 1265.18,
+            "end": 1284.26,
+            "text": " Python is going to add one for you.  You don't have to do this.  And it's going to actually have return none, N-O-N-E.  And none is the special type.  None is the value for a special type called none type,  and it represents the absence of a value."
+        },
+        {
+            "number": 4,
+            "start": 1288.54,
+            "end": 1308.02,
+            "text": " What's that?  Not a string.  None is not a string, exactly.  It's a special type.  OK, so before we go on, I wanted to go through a small exercise  in Spyder just to show you the difference that none"
+        },
+        {
+            "number": 4,
+            "start": 1308.02,
+            "end": 1322.26,
+            "text": " and printing and returning makes.  So here are two functions that I wrote.  One is isEvenWithReturn.  That's its name.  So pretty descriptive.  It's pretty much the same code we saw in the slides."
+        },
+        {
+            "number": 4,
+            "start": 1322.26,
+            "end": 1344.6200000000001,
+            "text": " It just has this extra little print thing.  It gets the remainder when i is divided by 2,  and it returns whether the remainder is equal to 0.  So it'll either return a true or a false Boolean.  OK, so my function call is this.  I'm saying isEvenWithReturn with the value 3."
+        },
+        {
+            "number": 4,
+            "start": 1344.6200000000001,
+            "end": 1361.98,
+            "text": " When I make this function call, this 3  gets mapped into here, this variable here.  So i is equal to 3.  I'm going to print with return, and then I'm  going to say remainder is equal to 3% 2, which comes out  to value 1, because there's a remainder 1."
+        },
+        {
+            "number": 4,
+            "start": 1361.98,
+            "end": 1379.7,
+            "text": " And I'm going to return whether 1 is equal to 0.  So this line here returns false.  But am I doing anything with the false?  Not really.  It's just sort of sitting in the code here.  So this gets evaluated to false."
+        },
+        {
+            "number": 4,
+            "start": 1379.7,
+            "end": 1387.3,
+            "text": " I'm not printing it.  I'm not doing any operations with it.  It's just sitting there.  So it won't show up anywhere.  If I want the result to show up somewhere,  then I have to print it."
+        },
+        {
+            "number": 4,
+            "start": 1387.3,
+            "end": 1405.66,
+            "text": " So that's what this next line is doing.  So that one should be straightforward.  IsEvenWithoutReturn is a little bit trickier, but not too bad.  I have print without return inside here.  And then I'm going to get a remainder is equal to i% 2.  And notice that I don't have any return."
+        },
+        {
+            "number": 4,
+            "start": 1405.66,
+            "end": 1416.98,
+            "text": " So implicitly, Python is going to add a return none for me,  like that.  You don't have to add it.  And then I'm going to print with return.  And then I'm going to get a remainder  like that."
+        },
+        {
+            "number": 4,
+            "start": 1416.98,
+            "end": 1434.9,
+            "text": " You don't have to add it.  So when I make the function call here,  it's going to do the same thing, except the return in this case  is not going to be a Boolean.  It's going to be this special none.  So this is going to get evaluated to none."
+        },
+        {
+            "number": 4,
+            "start": 1434.9,
+            "end": 1451.78,
+            "text": " Again, I'm not printing it out.  It's just sitting there.  If I were to print out the result of that,  you'd be printing out this value none,  which if I run it, you'll see here it just  prints it out right there."
+        },
+        {
+            "number": 4,
+            "start": 1451.78,
+            "end": 1470.98,
+            "text": " So as you're doing your next pset, it's about functions.  And you're seeing these nones popping out in some places.  Check to make sure that you've actually returned something  as opposed to just printed something inside the function,  like we did here.  All right, so that's the difference."
+        },
+        {
+            "number": 4,
+            "start": 1470.98,
+            "end": 1491.74,
+            "text": " And the last thing I want to mention about this  is even function is how useful it can be.  So this is the function as in the slides.  And once you write the function once,  you can use it many, many times in your code.  So here I'm using the function is even"
+        },
+        {
+            "number": 4,
+            "start": 1491.74,
+            "end": 1508.22,
+            "text": " to print the numbers between 0 and 19,  and whether the number is even or odd.  So notice this piece of code here,  once I've written this function is even,  it looks really, really nice.  I have four all the numbers in this range."
+        },
+        {
+            "number": 4,
+            "start": 1508.22,
+            "end": 1529.74,
+            "text": " If the number i is even, this is going  to return a true or false for all the numbers 0, 1, 2, 3, 4.  If it's true, then I'm going to print out even,  and otherwise I'm going to print out odd.  So if I run this, it's going to do this.  0, even, 1, odd, 2, even, and so on."
+        },
+        {
+            "number": 4,
+            "start": 1529.74,
+            "end": 1558.9,
+            "text": " So notice using functions makes my code really nice looking.  If I wasn't using functions, I'd have to put these two lines  somewhere inside here, and it would look a little bit messier.  So I've said this maybe once or twice before.  In Python, everything is an object.  Might not have meant anything back then,"
+        },
+        {
+            "number": 4,
+            "start": 1558.94,
+            "end": 1577.02,
+            "text": " but I think you're going to see what I mean  using this particular example.  So if in Python everything's an object,  integers are objects, floats are objects,  even functions are objects.  So as you can pass objects as parameters back and forth"
+        },
+        {
+            "number": 4,
+            "start": 1577.02,
+            "end": 1596.26,
+            "text": " as function parameters, you can also pass  other functions as parameters.  Let's see what this means.  So we have three function definitions here,  func a, func b, and func c.  And then I have three lines of code here in my main program."
+        },
+        {
+            "number": 4,
+            "start": 1596.26,
+            "end": 1612.18,
+            "text": " So I have one called a func a, one called a func b,  and one called to func c.  Let's trace through, just like in the previous example,  and see what exactly happens.  First thing I create is my global scope.  And I have three function definitions."
+        },
+        {
+            "number": 4,
+            "start": 1612.18,
+            "end": 1628.2,
+            "text": " Again, I don't care what's in the code  because I haven't called the functions yet.  Python just knows there's these functions  with these names that contain some code.  After these definitions, I come to this line here, print func a.  As soon as I make a function call,"
+        },
+        {
+            "number": 4,
+            "start": 1628.2,
+            "end": 1644.44,
+            "text": " I'm going to create a new scope, and I'm  going to hop into there.  Inside func a, I'm going to go and look at what func a does.  It doesn't take any parameters.  It just prints out this message here.  And then it leaves."
+        },
+        {
+            "number": 4,
+            "start": 1644.44,
+            "end": 1666.5600000000002,
+            "text": " It's done.  There's no return, so we return none.  So func a returns none to whoever  called it, which was that line there.  So that is going to be none.  Next line, this one right here, print 5 plus some function"
+        },
+        {
+            "number": 4,
+            "start": 1666.5600000000002,
+            "end": 1683.44,
+            "text": " call.  Again, I'm going to hop into func b scope  and see what to do there.  So first, I'm going to map my parameters.  So 2 gets mapped to y.  So inside func b scope, y is going to get the value 2."
+        },
+        {
+            "number": 4,
+            "start": 1683.44,
+            "end": 1695.2,
+            "text": " That's the very first thing I'm doing,  mapping all the parameters.  Then I'm going to print this thing here,  and then I'm going to return y.  So inside func b, y has the value 2,  and I'm returning 2 back to whoever called me."
+        },
+        {
+            "number": 4,
+            "start": 1696.2,
+            "end": 1711.92,
+            "text": " OK.  So this is the value 2.  And I'm going to print 5 plus 2, which is 7.  Last one, this is the trickiest.  That popped up.  If you think you've got it, try that exercise."
+        },
+        {
+            "number": 4,
+            "start": 1711.92,
+            "end": 1732.3999999999999,
+            "text": " But otherwise, follow along.  Print func c func a.  So I see that I am going to enter func c scope.  So I'm going to look at what func c does.  First thing I do is I'm mapping all the parameters.  Don't even worry about the fact that this"
+        },
+        {
+            "number": 4,
+            "start": 1732.3999999999999,
+            "end": 1750.1599999999999,
+            "text": " is a function right now.  Just pretend it's x or something.  So you say func a is going to get mapped to the variable z  inside func c.  So z is func c, just mapping parameters  from actual to formal."
+        },
+        {
+            "number": 4,
+            "start": 1750.1599999999999,
+            "end": 1773.0,
+            "text": " Then what do we do inside func c?  We print out inside func c.  And then we return z.  This is the cool part.  Inside func c, z is func a.  So if you replace z with func a, this here"
+        },
+        {
+            "number": 4,
+            "start": 1773.0,
+            "end": 1791.64,
+            "text": " becomes return func a open close parentheses.  Look familiar?  We did that function call right there, right?  So that's just another function call.  So with that being another function call,  you're going to create another scope."
+        },
+        {
+            "number": 4,
+            "start": 1791.64,
+            "end": 1806.68,
+            "text": " And you're going to pop into that one.  So we're one, I guess, two scopes deep.  We're trying to figure out where we're going.  So func a scope is going to be up here.  So what does func a do?  It just prints out this, and it returns none."
+        },
+        {
+            "number": 4,
+            "start": 1806.68,
+            "end": 1828.92,
+            "text": " So we're going to return none to whoever  called us, which was func c.  So this line here becomes return none.  And so this line here is going to return none  to whoever called it, which was this line down here.  Oops, I didn't mean to cross it out."
+        },
+        {
+            "number": 4,
+            "start": 1828.92,
+            "end": 1848.04,
+            "text": " So that line here is going to print none.  So if you just go step by step, it  shouldn't be too bad to try to map  what happens with variable names and formal parameters  and actual parameters.  That's why I highly recommend pieces of paper and pens."
+        },
+        {
+            "number": 4,
+            "start": 1848.04,
+            "end": 1865.48,
+            "text": " One last thing I want to mention about scope  before we do another example.  So there are three sort of situations  you might find yourself in.  The first one is probably the most typical.  And this is when you define a function,"
+        },
+        {
+            "number": 4,
+            "start": 1866.3600000000001,
+            "end": 1883.84,
+            "text": " and it's using a variable named x in this case  that's also defined outside of the function.  And that doesn't matter because of the idea of scopes.  So inside the global scope, you can have variables x.  When you're inside a different scope,  you can have whatever variable names you want."
+        },
+        {
+            "number": 4,
+            "start": 1883.84,
+            "end": 1896.9199999999998,
+            "text": " And when you're inside that scope,  Python's going to use those variable names.  So they don't interfere with each other at all.  So in this example, I've defined a variable x is equal to 1,  and then I increment it.  And that doesn't interfere with the fact"
+        },
+        {
+            "number": 4,
+            "start": 1896.9199999999998,
+            "end": 1918.56,
+            "text": " that we have a variable x outside.  This one's a little bit trickier.  I define this function g.  And all g does is access a variable x.  But notice inside g, I've never actually declared or initialized  the variable x."
+        },
+        {
+            "number": 4,
+            "start": 1918.56,
+            "end": 1934.6,
+            "text": " In this f, I said x is equal to 1.  But in here, I'm just sort of using x.  So this does not give you an error.  In fact, it's OK for you to do this in Python.  Python says, OK, I'm in this scope,  but I don't have a variable named x."
+        },
+        {
+            "number": 4,
+            "start": 1934.6,
+            "end": 1949.68,
+            "text": " So let me just go into the scope of whoever called me.  So I'm going to just temporarily hop out of the scope  and see, is there a variable x outside of me?  And it'll find this variable x here,  and it's going to print out its values.  So that's OK."
+        },
+        {
+            "number": 4,
+            "start": 1953.4,
+            "end": 1971.04,
+            "text": " This last example here is actually not allowed in Python.  Similar to this one, except that I'm  trying to increment a value of x.  But then I'm also trying to reassign it  to the same value of x.  The problem with that is I never actually initialized x"
+        },
+        {
+            "number": 4,
+            "start": 1971.04,
+            "end": 1991.1999999999998,
+            "text": " inside h.  So if inside h, I said x is equal to 1,  and then I did x plus equals to 1,  then it would be this example here, f of y.  But I didn't do that.  I just tried to access x and then increment it, and then"
+        },
+        {
+            "number": 4,
+            "start": 1991.1999999999998,
+            "end": 2011.0400000000002,
+            "text": " try to reassign it.  And that's actually not allowed in Python.  There is a way around it using global variables.  But it's actually frowned upon to use global variables.  The global variables are part of the readings for this lecture.  And the reason why it's not a great idea"
+        },
+        {
+            "number": 4,
+            "start": 2011.0400000000002,
+            "end": 2033.16,
+            "text": " to use global variables is because global variables sort  of give you this loophole around scopes.  So it allows you to write code that can become very messy.  So using global variables, you can be inside a function  and then modify a variable that's  defined outside of your function."
+        },
+        {
+            "number": 4,
+            "start": 2033.16,
+            "end": 2060.08,
+            "text": " And that sort of defeats the purpose of functions  and using them and writing these coherent modules that  are separate.  That said, it will sometimes be useful to use global variables,  as you'll see in a couple lectures from now.  So let's go on to the last scope example."
+        },
+        {
+            "number": 4,
+            "start": 2060.08,
+            "end": 2073.2,
+            "text": " This slide is here.  And notice I've bolded, underlined, and italicized  the Python tutor, because I find it extremely helpful.  So the Python tutor, as I've mentioned  in one of the assignments, it was actually  developed by a grad student here,"
+        },
+        {
+            "number": 4,
+            "start": 2073.2,
+            "end": 2093.96,
+            "text": " or post-grad student slash postdoc here.  And it allows you to go through Python, paste the code,  go through it step by step.  With each iteration, it'll show you exactly what values  each variable has, what scope you're in,  when scopes get created, when scopes get destroyed,"
+        },
+        {
+            "number": 4,
+            "start": 2093.96,
+            "end": 2105.32,
+            "text": " variables within each scope.  So pretty much every single detail  you need to understand functions.  As we're starting to, you can see  we've had a couple of questions.  And these are great questions."
+        },
+        {
+            "number": 4,
+            "start": 2105.32,
+            "end": 2123.8,
+            "text": " So if you're still trying to understand what's going on,  I would highly suggest you take a piece of code  and just run it into the Python tutor.  And you should be able to see exactly what happens  in sort of a similar way that I've drawn my diagrams.  In all of the codes for this particular lecture,"
+        },
+        {
+            "number": 4,
+            "start": 2123.8,
+            "end": 2135.76,
+            "text": " I've put links to the Python tutor  for each one of those exercises.  You can just copy and paste those,  and it'll automatically populate it  with that particular example.  So you just have to click step, step, step."
+        },
+        {
+            "number": 4,
+            "start": 2135.76,
+            "end": 2157.2400000000002,
+            "text": " So having made my plug for Python tutor, let's go on.  So here's an example.  It's going to show a couple of things.  One is print versus return, and also this idea  of you can nest functions.  So just like you could have nested loops,"
+        },
+        {
+            "number": 4,
+            "start": 2157.2400000000002,
+            "end": 2174.7200000000003,
+            "text": " nested conditionals, you can also  nest functions within functions.  So let's draw some diagrams just like before of the scopes.  First thing we're going to do is when we have a program,  we're going to create the global scope,  and we're going to add every variable that we have."
+        },
+        {
+            "number": 4,
+            "start": 2174.7200000000003,
+            "end": 2191.3,
+            "text": " And then when we reach a function call,  we're going to do something about that.  So the first thing in the global scope  is this function definition.  Again, in my global scope, I just  have g as some code because I have not called it yet."
+        },
+        {
+            "number": 4,
+            "start": 2191.3,
+            "end": 2209.62,
+            "text": " I only go inside a function when I make a function call.  So g contains some code.  So we're done with 75% of that code.  Next line is x is equal to 3.  So I'm making x be a variable inside my global scope  with value 3."
+        },
+        {
+            "number": 4,
+            "start": 2209.62,
+            "end": 2233.7000000000003,
+            "text": " And then I have this z is equal to g of x.  This is a function call.  When I see a function call, I'm going to create a new scope.  So here is the scope of g.  With the scope of g, I'm mapping variables to actual parameters  to formal parameters."
+        },
+        {
+            "number": 4,
+            "start": 2233.7,
+            "end": 2257.66,
+            "text": " So the first thing I'm doing is I'm saying inside g,  what is the value of actual parameter x?  And x is going to be the value 3 because I've called g of x  with x is equal to 3.  Next, what I see inside this function,  so this is the inside of the function, is this bit here."
+        },
+        {
+            "number": 4,
+            "start": 2260.3799999999997,
+            "end": 2280.3399999999997,
+            "text": " It's another function definition.  Again, since I'm just defining the function  and I'm not calling it, all Python sees is h is some code.  I haven't called the function h yet  because I'm just defining it here with def.  So that finishes this part here."
+        },
+        {
+            "number": 4,
+            "start": 2280.3399999999997,
+            "end": 2301.14,
+            "text": " The next line is x is equal to x plus 1.  So inside the scope of g, I'm incrementing x to be 4.  Then I'm printing out this line.  And then I've reached here, h.  This is actually a function call, and I'm calling h.  As soon as I make a function call,"
+        },
+        {
+            "number": 4,
+            "start": 2301.14,
+            "end": 2318.1,
+            "text": " I'm creating another scope.  So I'm temporarily going out of the scope of g  and going into the scope of h.  So Python knows that h contains some code,  and now I can go inside h and do whatever I need to do.  So h doesn't have any parameters,"
+        },
+        {
+            "number": 4,
+            "start": 2318.1,
+            "end": 2337.7000000000003,
+            "text": " so I don't need to populate anything like that in there.  h does define a variable called x, which is a, b, c.  It's a string.  And then that's all h does.  What does it return?  None."
+        },
+        {
+            "number": 4,
+            "start": 2337.7000000000003,
+            "end": 2353.7799999999997,
+            "text": " I heard murmuring, but I think none  was what you guys are saying.  So since there's no return statement,  h is going to return none.  So h returns none back to whoever  called it, which was this code inside g."
+        },
+        {
+            "number": 4,
+            "start": 2353.7799999999997,
+            "end": 2369.2599999999998,
+            "text": " So that gets replaced with none, the thing that I've h,  this circled red h here.  As soon as h returns, we're going  to get rid of that scope, all the variables created within it,  and we're done with h.  So now we're back into g."
+        },
+        {
+            "number": 4,
+            "start": 2369.2599999999998,
+            "end": 2384.06,
+            "text": " And we just finished executing this,  and this got replaced with none.  We're not printing it out, so this doesn't show up anywhere.  It's just there.  So we're finished with that line,  and the next line is return x."
+        },
+        {
+            "number": 4,
+            "start": 2386.98,
+            "end": 2406.42,
+            "text": " So x inside g is 4.  So 4 gets returned back to whoever  called it, which was in the global scope here.  So this gets replaced with 4.  So once we've returned x, we've completely  exited out of the scope of g."
+        },
+        {
+            "number": 4,
+            "start": 2406.42,
+            "end": 2425.66,
+            "text": " And we've come back to whoever called us,  which was global scope.  And we've replaced z is equal to g of x,  and that completely got replaced with 4, the return value.  So that's showing the nested functions.  All right, just circling back to decomposition abstraction,"
+        },
+        {
+            "number": 4,
+            "start": 2425.66,
+            "end": 2438.5,
+            "text": " this is the last slide.  You can see, if you look at the code associated  with today's lecture, there's some other examples  where you can see just how powerful it is to use  functions.  And you can write really clean and simple code"
+        },
+        {
+            "number": 4,
+            "start": 2438.5,
+            "end": 2453.1,
+            "text": " if you define your own functions and then just use them later.  And the beauty of defining your own functions  that you can use multiple times later  is you only have to debug the function once.  I know debugging is not your favorite thing,  but you only have to debug this one thing once."
+        },
+        {
+            "number": 4,
+            "start": 2453.1,
+            "end": 2467.7,
+            "text": " And then you can know that it's right and it works well.  And you can just use it multiple times.  All right, thanks everyone.  Thank you."
+        }
+    ],
+    "text": " The following content is provided under a Creative Commons license. Your support will help MIT OpenCourseWare continue to offer high quality educational resources for free. To make a donation or view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu. All right, everyone. Let's get started. All right, good afternoon on this rainy, rainy, sad afternoon. So I'm glad we're inside, though. OK, so lecture four of 6.0001 and 600. Quick, quick recap of what we did last time. So last time we did a little bit more string manipulations. And then we saw how you can use for loops over strings directly, right? So instead of having for loops that iterate over range, so 0, 1, 2, 3, 4, and so on, you saw that it was more powerful to sometimes use for loops that iterate over string objects directly. So that was the first half of the lecture. In the second half, we started looking at different ways that you can implement the different implementations to the same problem. So we saw the problem of finding the cube root. And we saw some implementations. We saw the guess and check method and the approximation method. And then we looked at what I thought was the most powerful method, which was the bisection method. And this one, if you remember, I played a game with someone in the audience where I guessed a number between 0 and 100. And we saw that I was able to guess that number really, really quickly using the bisection method. And that's the method that you're going to implement that you are currently implementing in your problem set. OK, so that sort of finishes introduction to some of the more basic mechanisms in Python. And today, we're going to talk about how to structure your programs such that you write nice, coherent code, reusable code, by hiding away some of the details in your code. And to do that, we're going to look at these things called functions. All right, so just stepping back and sort of getting a high-level view of how we write the code so far. So so far, the way that you've been writing code for your programs is you open a file. You type some code to solve a particular problem given, like in your problem sets. Each file contains some piece of code. You have sequences of instructions that contain maybe assignments, loops, conditionals, and so on and so on. But really, you have one file that contains each code, and you write everything in that particular file. But this is OK for smaller problems that we've been seeing so far. But when you're starting to write large pieces of code, it's going to get really messy really quickly. So think about if you want to use a for loop in one part of your code, and you find it useful to use that same for loop in another part of your code. Some point in the future, as you're debugging your code, you might want to change your original for loop. You have to figure out all the other places where you've used that type of for loop, for example. So as you're scaling your code, you'll find it harder to keep track of these details. So this is where functions will come into play in today's lecture. We'll help you with it. So if you want to be considered a good programmer and good programming style, it would be to not necessarily add lots and lots of lines of code, but really to add more functionality to your programs. So how many different features can your program do, rather than how long can your code be? And that'll help you later on look at your code if you need it for a future class. And it'll help others if they want to look at your code later on if they find it useful. So today we're introducing this idea of functions. And functions are mechanisms to achieve decomposition and abstraction. So these are two key words here that are going to pop up in today's lecture and also in future lectures. So before I introduce decomposition and abstraction in the context of functions, let's first take a look at just sort of a real life example. Let's take a projector. I'm using one right now. Quick show of hands. If I give you all of the electronic components that are part of a projector, resistors, a fan, a light bulb, a lens, the casing, all of the different parts in it, who here would be able to build a projector? Do I see a hand? No? Oh, yeah, nice. You can also lie. I won't know the difference. But if you can do that, I'd be very impressed. All right, so you can't really put together a projector, right? Another show of hands. If I gave you a projector that's fully assembled, and I gave you a computer, for example, who would be able to maybe figure out within, let's say, an hour how to make them work together? Good. Fair bit of the class. That's perfect. That's exactly the answers I was trying to get at here. So none of us really know how a projector works, right? The internals. But a lot more of us know how to work a projector, right? Just given maybe a set of basic instructions or just intuitively speaking. So you see the projector as sort of a black box, right? You don't need to know how it works in order to use it. You know maybe what inputs it might take. What's it supposed to do at a high level, right? Take whatever's on my screen and put it up on the large screen there. Just magnify it. But you don't know how it does it, how the components work together. So that's the idea of abstraction. You don't need to know how the projector works in order to use it. OK. That's abstraction. The other half of that was decomposition. So let's say that now, given a projector, I want to project a very, very large image down on a very large stage. For example, this is from one of the Olympics, right? It's a stage of, what, like 10 football fields, something like that? Something massive, right? You could build one projector that's able to project a very large image, but that would be really expensive. And you'd have to build this one projector that's used for this one time, right? So instead, what you could do is you could take a bunch of smaller projectors, and feed different inputs to each one of them. And as you're feeding different inputs, each one's going to show a different output. And then you're going to be able to have all of these different projectors working together to solve this larger problem of projecting this really cool image on a very large stage. So that's the idea of decomposition. You take the same projector, feed it different inputs. It does the exact same thing behind the scenes, but it'll produce a different output for each one of these different inputs. So these different devices are going to work together to achieve the same common goal. That's the idea of decomposition. So these were applied to the problem of projecting large image or a projector in general, but we can apply these exact same concepts to programming. So decomposition is really just the problem of creating structure in your code. In the projector example, we have separate devices working together. In programming, to achieve decomposition, you're dividing your code into smaller modules. These are going to be self-contained. And you can think of them as sort of little mini programs. You feed in some input to them. They do a little task, and then they give you something back. They go off and do their thing, and then they give back a result. These modules can be used to break up your code. And the important thing is that they're reusable. So you write a module once, a little piece of code that does something once. You debug it once. And then you can reuse it many, many times in your code with different inputs. Benefit of this is it keeps your code organized, and it keeps your code coherent. So functions are going to be used to achieve decomposition and to create structure in our code. We're going to see functions today in this lecture. And in a few weeks, you're going to actually see, when we talk about object-oriented programming, how you can achieve decomposition with classes. And with classes, you can create your own object types, like ints and floats. You can create your own object types for whatever you want. But that's later. OK. So decomposition is creating structure in your code. And abstraction is the idea of suppressing details. So in the projector example, remember, abstraction was you didn't need to know exactly how the projector worked in order to use it. And it's going to be the same idea in programming. So once you write a piece of code that does a little task, you don't need to rewrite that piece of code many times. You've written it once. And you write this thing called a function specification for it, or a docstring. And this is a piece of text that tells anyone else who'd want to use it in the future, other people, maybe yourself, it tells them, how do you use this function? What inputs does it take? What's the type of the inputs? What is the function supposed to do? And what is the output that you're going to get out of it? So they don't need to know exactly how you implemented the function. They just need to know inputs, what it does, what's the output, those three things. OK. So these functions are then reusable chunks of code. And we'll see in a few examples in today's lecture how to write some and how to call functions. And as we're going through today's code, I want you to think about functions with two different hats on. The first hat is from someone who's writing the function. So in the projector example, someone had to build the first projector. Someone had to know how to put all these components together. So that's going to be you writing a function. So you need to know how to make the function work. And then the other hat is you as a programmer who's just using the function. You're assuming it's already been implemented correctly. And now you're just using it to do something. So these are some of the function characteristics. And we'll see an example on the next slide. So a function is going to have a name. You have to call it something. It's going to have some parameters. These are the inputs to the function. You can have zero inputs or as many as you'd like. Function should have a doc string. This is how you achieve abstraction. So it's optional but highly recommended. And this is how you tell other people how to use your function. Function has a body, which is the meat and potatoes of the function, what it does. And a function is going to return something. It computes its thing. And then it gives back, it spits back some answer. Here's an example of a function definition and a function call. Function definition is up here. I'll just draw it here. This is the function definition up here. And this is the function call down here. So remember, someone has to write the function that does something to begin with. So this is how you write the function. The first is going to be this def keyword. And def tells Python, I'm going to define a function. Next is the name of the function. In this case, I'm calling the function is underscore even. And the function name should really be something descriptive, whereas someone who's just using this function or looking at it can pretty much tell what it's supposed to do without going a lot farther than that, than just looking at the name. And then in parentheses, you give it any parameters, also known as arguments. And these parameters are the inputs to the function. And then you do colon. So this is the first line of the function definition. And after this, everything that's going to be part of the function is going to be indented. The next part is going to be the doc string or the specification. And this is how we achieve abstraction using functions. Specification or the doc string starts with triple quotes and ends with triple quotes. And you can sort of think about this as a multi-line comment. It's just going to be text that's going to be visible to whoever uses the function. And it should tell them the following things. What are the inputs to the function? What is the function supposed to do, generally? And what is the function going to give back to whoever called it? The next part is going to be the body of the function. We'll talk about what's inside it in the next slide. And that's it. That's all for the function definition. Def, blah, blah, blah, indented everything inside the function. So this is you writing the function definition. Once the function definition is written, you can call the function. And that's this part down here. And here, when you call a function, you just say its name. And then you give it parameters. And you give it as many parameters as the function is expecting, in this case, only one parameter. So what's inside the function body? You can put anything inside the function body. Remember, think of a function as sort of a small procedure, a little mini program that does something. So you can do anything inside the function that you can do in a regular program, print things, do mathematical operations, and so on. The last line is the most important part of the function, though. And it's this return statement. That's what we call it. So it's a line of code that starts with a return, which is a keyword. And then it's going to be some value. Notice this is an expression here. I% 2 is equal equals 0 is an expression that's going to evaluate to some value. And as long as this part is something that evaluates some value, it could be anything you want. And this line here, return something, tells Python, OK, after you finished executing everything inside the function, what value should I return? And whoever called the function is going to get back that value. And the function call itself will be replaced by that value. So let's look at an example. I'm going to introduce the idea of scope now. And scope just means is another word for environment. So if I told you that you can think of functions as little mini programs, the scope of a function is going to be a completely separate environment than the environment of the main program. So as soon as you make a function call, behind the scenes what Python says is, OK, I'm in the main program, but I see a function call. I'm going to step out of this main program. I'm going to go off into this new environment. I'm going to create an entirely new set of variables that just exist within this environment. I'm going to do some computations. When I see the return, I'm going to take this one return value. I'm going to exit that environment. And then I'm going to come back to the main program. So as you're entering from one scope to another, you're sort of passing these values back and forth. So when you're entering a scope, you're passing a variable back into the function. And when the function's finished, you're passing a value back to whoever called it. So once again, this top part is the function definition. And any arguments for the function definition are called formal parameters. And they're called formal parameters because notice they don't actually have a value yet. In the function definition, you're sort of writing the function, assuming that, in this case, x is going to have some value. But you don't know what it is yet. You only know what value x takes when you make a function call down here. So this is your function definition. And then later on in your main program, you might define some variable x is equal to 3. And then you make a function call. f of x here is your function call. And it says, OK, I'm calling f with the value 3 because x takes the value 3. And then I'm going to map 3 into the function. The values that are passed into the function call are called actual parameters because they are going to actually have a value. OK. So let's step through this program, this little small program, and see what exactly happens behind the scenes in the scope. And if you're just starting the program, I think it would be highly valuable if you take a piece of paper as you're doing some of these exercises. And you write down something similar to what I'm going to go through here. I think it'll help a lot. And you'll be able to see exactly, step by step, what variables take what values and which scope you're in. So here we go. When the program first starts, we're creating this global scope. It's the main program scope. In the main program scope, the first thing that Python's going to see is this part here. DEF, f of x, and then some stuff inside. This tells Python, I have a function named x, but I don't care what's inside the code yet. I don't care what's inside the function definition yet because I haven't called the function yet. So to Python, it's just some code just sitting in the global scope. So whenever you see DEF, you're just putting some code in there. Then you go on to the next line, x is equal to 3. So in the global scope, you now have also variable x is 3. And then the next line, z is equal to f of x, is a function call. As soon as you hit a function call, you create a new scope, a new environment. So we're temporarily leaving the global scope and portaling into a new scope where we're going to try to figure out what this function is going to do and what it's going to return. So the first thing you do is you map the parameters. So x here, I'm calling f of x with 3. So the first thing I'm doing is I'm mapping every one of the parameters in the definition to their values. So the first thing I'm doing is x gets the value 3. OK. Next line here is x is equal to x plus 1. So we're still inside the function call f. So x gets the value 4. We're printing this, and then we're returning x. So in the scope of f, x is equal to 4. So we're returning that value back to whoever called it, which was this function call within the global scope. So this part right here, f of x, which was the function call, gets the value 4. f of x, which was the function call, gets replaced with 4. So inside the main program, z is equal to 4. And that's how we pass parameters into the function, and we got a parameter back from the function. As soon as the function returns something, the scope that you were in for the function gets erased. You forget about every variable that was created in there. Delete that scope, and you're back to wherever you started calling it. One warning, though. So what happens if there's no return statement? I said that every function has to return something. If you don't explicitly put a return statement, Python is going to add one for you. You don't have to do this. And it's going to actually have return none, N-O-N-E. And none is the special type. None is the value for a special type called none type, and it represents the absence of a value. What's that? Not a string. None is not a string, exactly. It's a special type. OK, so before we go on, I wanted to go through a small exercise in Spyder just to show you the difference that none and printing and returning makes. So here are two functions that I wrote. One is isEvenWithReturn. That's its name. So pretty descriptive. It's pretty much the same code we saw in the slides. It just has this extra little print thing. It gets the remainder when i is divided by 2, and it returns whether the remainder is equal to 0. So it'll either return a true or a false Boolean. OK, so my function call is this. I'm saying isEvenWithReturn with the value 3. When I make this function call, this 3 gets mapped into here, this variable here. So i is equal to 3. I'm going to print with return, and then I'm going to say remainder is equal to 3% 2, which comes out to value 1, because there's a remainder 1. And I'm going to return whether 1 is equal to 0. So this line here returns false. But am I doing anything with the false? Not really. It's just sort of sitting in the code here. So this gets evaluated to false. I'm not printing it. I'm not doing any operations with it. It's just sitting there. So it won't show up anywhere. If I want the result to show up somewhere, then I have to print it. So that's what this next line is doing. So that one should be straightforward. IsEvenWithoutReturn is a little bit trickier, but not too bad. I have print without return inside here. And then I'm going to get a remainder is equal to i% 2. And notice that I don't have any return. So implicitly, Python is going to add a return none for me, like that. You don't have to add it. And then I'm going to print with return. And then I'm going to get a remainder like that. You don't have to add it. So when I make the function call here, it's going to do the same thing, except the return in this case is not going to be a Boolean. It's going to be this special none. So this is going to get evaluated to none. Again, I'm not printing it out. It's just sitting there. If I were to print out the result of that, you'd be printing out this value none, which if I run it, you'll see here it just prints it out right there. So as you're doing your next pset, it's about functions. And you're seeing these nones popping out in some places. Check to make sure that you've actually returned something as opposed to just printed something inside the function, like we did here. All right, so that's the difference. And the last thing I want to mention about this is even function is how useful it can be. So this is the function as in the slides. And once you write the function once, you can use it many, many times in your code. So here I'm using the function is even to print the numbers between 0 and 19, and whether the number is even or odd. So notice this piece of code here, once I've written this function is even, it looks really, really nice. I have four all the numbers in this range. If the number i is even, this is going to return a true or false for all the numbers 0, 1, 2, 3, 4. If it's true, then I'm going to print out even, and otherwise I'm going to print out odd. So if I run this, it's going to do this. 0, even, 1, odd, 2, even, and so on. So notice using functions makes my code really nice looking. If I wasn't using functions, I'd have to put these two lines somewhere inside here, and it would look a little bit messier. So I've said this maybe once or twice before. In Python, everything is an object. Might not have meant anything back then, but I think you're going to see what I mean using this particular example. So if in Python everything's an object, integers are objects, floats are objects, even functions are objects. So as you can pass objects as parameters back and forth as function parameters, you can also pass other functions as parameters. Let's see what this means. So we have three function definitions here, func a, func b, and func c. And then I have three lines of code here in my main program. So I have one called a func a, one called a func b, and one called to func c. Let's trace through, just like in the previous example, and see what exactly happens. First thing I create is my global scope. And I have three function definitions. Again, I don't care what's in the code because I haven't called the functions yet. Python just knows there's these functions with these names that contain some code. After these definitions, I come to this line here, print func a. As soon as I make a function call, I'm going to create a new scope, and I'm going to hop into there. Inside func a, I'm going to go and look at what func a does. It doesn't take any parameters. It just prints out this message here. And then it leaves. It's done. There's no return, so we return none. So func a returns none to whoever called it, which was that line there. So that is going to be none. Next line, this one right here, print 5 plus some function call. Again, I'm going to hop into func b scope and see what to do there. So first, I'm going to map my parameters. So 2 gets mapped to y. So inside func b scope, y is going to get the value 2. That's the very first thing I'm doing, mapping all the parameters. Then I'm going to print this thing here, and then I'm going to return y. So inside func b, y has the value 2, and I'm returning 2 back to whoever called me. OK. So this is the value 2. And I'm going to print 5 plus 2, which is 7. Last one, this is the trickiest. That popped up. If you think you've got it, try that exercise. But otherwise, follow along. Print func c func a. So I see that I am going to enter func c scope. So I'm going to look at what func c does. First thing I do is I'm mapping all the parameters. Don't even worry about the fact that this is a function right now. Just pretend it's x or something. So you say func a is going to get mapped to the variable z inside func c. So z is func c, just mapping parameters from actual to formal. Then what do we do inside func c? We print out inside func c. And then we return z. This is the cool part. Inside func c, z is func a. So if you replace z with func a, this here becomes return func a open close parentheses. Look familiar? We did that function call right there, right? So that's just another function call. So with that being another function call, you're going to create another scope. And you're going to pop into that one. So we're one, I guess, two scopes deep. We're trying to figure out where we're going. So func a scope is going to be up here. So what does func a do? It just prints out this, and it returns none. So we're going to return none to whoever called us, which was func c. So this line here becomes return none. And so this line here is going to return none to whoever called it, which was this line down here. Oops, I didn't mean to cross it out. So that line here is going to print none. So if you just go step by step, it shouldn't be too bad to try to map what happens with variable names and formal parameters and actual parameters. That's why I highly recommend pieces of paper and pens. One last thing I want to mention about scope before we do another example. So there are three sort of situations you might find yourself in. The first one is probably the most typical. And this is when you define a function, and it's using a variable named x in this case that's also defined outside of the function. And that doesn't matter because of the idea of scopes. So inside the global scope, you can have variables x. When you're inside a different scope, you can have whatever variable names you want. And when you're inside that scope, Python's going to use those variable names. So they don't interfere with each other at all. So in this example, I've defined a variable x is equal to 1, and then I increment it. And that doesn't interfere with the fact that we have a variable x outside. This one's a little bit trickier. I define this function g. And all g does is access a variable x. But notice inside g, I've never actually declared or initialized the variable x. In this f, I said x is equal to 1. But in here, I'm just sort of using x. So this does not give you an error. In fact, it's OK for you to do this in Python. Python says, OK, I'm in this scope, but I don't have a variable named x. So let me just go into the scope of whoever called me. So I'm going to just temporarily hop out of the scope and see, is there a variable x outside of me? And it'll find this variable x here, and it's going to print out its values. So that's OK. This last example here is actually not allowed in Python. Similar to this one, except that I'm trying to increment a value of x. But then I'm also trying to reassign it to the same value of x. The problem with that is I never actually initialized x inside h. So if inside h, I said x is equal to 1, and then I did x plus equals to 1, then it would be this example here, f of y. But I didn't do that. I just tried to access x and then increment it, and then try to reassign it. And that's actually not allowed in Python. There is a way around it using global variables. But it's actually frowned upon to use global variables. The global variables are part of the readings for this lecture. And the reason why it's not a great idea to use global variables is because global variables sort of give you this loophole around scopes. So it allows you to write code that can become very messy. So using global variables, you can be inside a function and then modify a variable that's defined outside of your function. And that sort of defeats the purpose of functions and using them and writing these coherent modules that are separate. That said, it will sometimes be useful to use global variables, as you'll see in a couple lectures from now. So let's go on to the last scope example. This slide is here. And notice I've bolded, underlined, and italicized the Python tutor, because I find it extremely helpful. So the Python tutor, as I've mentioned in one of the assignments, it was actually developed by a grad student here, or post-grad student slash postdoc here. And it allows you to go through Python, paste the code, go through it step by step. With each iteration, it'll show you exactly what values each variable has, what scope you're in, when scopes get created, when scopes get destroyed, variables within each scope. So pretty much every single detail you need to understand functions. As we're starting to, you can see we've had a couple of questions. And these are great questions. So if you're still trying to understand what's going on, I would highly suggest you take a piece of code and just run it into the Python tutor. And you should be able to see exactly what happens in sort of a similar way that I've drawn my diagrams. In all of the codes for this particular lecture, I've put links to the Python tutor for each one of those exercises. You can just copy and paste those, and it'll automatically populate it with that particular example. So you just have to click step, step, step. So having made my plug for Python tutor, let's go on. So here's an example. It's going to show a couple of things. One is print versus return, and also this idea of you can nest functions. So just like you could have nested loops, nested conditionals, you can also nest functions within functions. So let's draw some diagrams just like before of the scopes. First thing we're going to do is when we have a program, we're going to create the global scope, and we're going to add every variable that we have. And then when we reach a function call, we're going to do something about that. So the first thing in the global scope is this function definition. Again, in my global scope, I just have g as some code because I have not called it yet. I only go inside a function when I make a function call. So g contains some code. So we're done with 75% of that code. Next line is x is equal to 3. So I'm making x be a variable inside my global scope with value 3. And then I have this z is equal to g of x. This is a function call. When I see a function call, I'm going to create a new scope. So here is the scope of g. With the scope of g, I'm mapping variables to actual parameters to formal parameters. So the first thing I'm doing is I'm saying inside g, what is the value of actual parameter x? And x is going to be the value 3 because I've called g of x with x is equal to 3. Next, what I see inside this function, so this is the inside of the function, is this bit here. It's another function definition. Again, since I'm just defining the function and I'm not calling it, all Python sees is h is some code. I haven't called the function h yet because I'm just defining it here with def. So that finishes this part here. The next line is x is equal to x plus 1. So inside the scope of g, I'm incrementing x to be 4. Then I'm printing out this line. And then I've reached here, h. This is actually a function call, and I'm calling h. As soon as I make a function call, I'm creating another scope. So I'm temporarily going out of the scope of g and going into the scope of h. So Python knows that h contains some code, and now I can go inside h and do whatever I need to do. So h doesn't have any parameters, so I don't need to populate anything like that in there. h does define a variable called x, which is a, b, c. It's a string. And then that's all h does. What does it return? None. I heard murmuring, but I think none was what you guys are saying. So since there's no return statement, h is going to return none. So h returns none back to whoever called it, which was this code inside g. So that gets replaced with none, the thing that I've h, this circled red h here. As soon as h returns, we're going to get rid of that scope, all the variables created within it, and we're done with h. So now we're back into g. And we just finished executing this, and this got replaced with none. We're not printing it out, so this doesn't show up anywhere. It's just there. So we're finished with that line, and the next line is return x. So x inside g is 4. So 4 gets returned back to whoever called it, which was in the global scope here. So this gets replaced with 4. So once we've returned x, we've completely exited out of the scope of g. And we've come back to whoever called us, which was global scope. And we've replaced z is equal to g of x, and that completely got replaced with 4, the return value. So that's showing the nested functions. All right, just circling back to decomposition abstraction, this is the last slide. You can see, if you look at the code associated with today's lecture, there's some other examples where you can see just how powerful it is to use functions. And you can write really clean and simple code if you define your own functions and then just use them later. And the beauty of defining your own functions that you can use multiple times later is you only have to debug the function once. I know debugging is not your favorite thing, but you only have to debug this one thing once. And then you can know that it's right and it works well. And you can just use it multiple times. All right, thanks everyone. Thank you."
+}
